@@ -128,7 +128,7 @@ export default function CheckIn() {
           disabled={mutation.isPending}
         >
           <Text style={styles.beginLabel}>
-            {mutation.isPending ? 'STARTING…' : 'BEGIN WORKOUT ▶'}
+            {mutation.isPending ? 'STARTING…' : 'BEGIN WORKOUT ▶︎'}
           </Text>
         </Pressable>
       </View>

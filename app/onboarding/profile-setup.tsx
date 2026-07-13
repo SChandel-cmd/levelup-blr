@@ -175,7 +175,7 @@ export default function ProfileSetup() {
       </View>
 
       <Button
-        label="ENTER LEVEL UP ▶"
+        label="ENTER LEVEL UP ▶︎"
         onPress={() => mutation.mutate()}
         disabled={!valid}
         loading={mutation.isPending}

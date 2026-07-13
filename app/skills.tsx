@@ -381,7 +381,9 @@ function PanZoomGraph({
                   elevation:     isSel ? 12 : bg === ACCENT ? 4 : 0,
                 },
               ]}>
-                <Text style={[nd.label, { color: fg, fontSize: fs }]}>{s.abbr}</Text>
+                <View style={nd.labelWrap}>
+                  <Text style={[nd.label, { color: fg, fontSize: fs }]}>{s.abbr}</Text>
+                </View>
               </View>
             </Pressable>
           ))}
@@ -401,7 +403,7 @@ const s = StyleSheet.create({
   backText: { fontFamily: 'SpaceMono_400Regular', fontSize: 11, letterSpacing: 1, color: 'rgba(255,255,255,0.25)' },
 
   header:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingHorizontal: 24 },
-  titleBig:   { fontWeight: '700', fontSize: 30, textTransform: 'uppercase', letterSpacing: -1.5, lineHeight: 26, color: '#F4F4F4' },
+  titleBig:   { fontWeight: '700', fontSize: 30, textTransform: 'uppercase', letterSpacing: -1.5, lineHeight: 32, color: '#F4F4F4' },
   headerSub:  { fontFamily: 'SpaceMono_400Regular', fontSize: 9, color: 'rgba(255,255,255,0.16)', marginTop: 8, letterSpacing: 1 },
   headerRight:{ alignItems: 'flex-end', paddingBottom: 2 },
   countBig:   { fontFamily: 'SpaceMono_400Regular', fontSize: 34, fontWeight: '700', color: ACCENT, lineHeight: 36 },
@@ -418,7 +420,7 @@ const s = StyleSheet.create({
   detail:      { paddingHorizontal: 24, paddingTop: 14, borderTopWidth: 2 },
   detailRow:   { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 },
   detailLeft:  { flex: 1, minWidth: 0 },
-  detailName:  { fontWeight: '700', fontSize: 22, textTransform: 'uppercase', letterSpacing: -1, lineHeight: 20, color: '#F4F4F4' },
+  detailName:  { fontWeight: '700', fontSize: 22, textTransform: 'uppercase', letterSpacing: -1, lineHeight: 24, color: '#F4F4F4' },
   detailMuscle:{ fontFamily: 'SpaceMono_400Regular', fontSize: 9, color: 'rgba(255,255,255,0.2)', marginTop: 7, letterSpacing: 1.2 },
   detailRight: { alignItems: 'flex-end', gap: 5, marginLeft: 14, paddingTop: 2 },
   statusBadge: { borderWidth: 1, paddingHorizontal: 9, paddingVertical: 4 },
@@ -438,10 +440,10 @@ const s = StyleSheet.create({
 
 const nd = StyleSheet.create({
   viewport: { flex: 1, overflow: 'hidden', backgroundColor: '#04050A' },
-  diamond:  { position: 'absolute', transform: [{ rotate: '45deg' }], zIndex: 2 },
-  inner:    { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  label:    {
-    transform: [{ rotate: '-45deg' }],
+  diamond:   { position: 'absolute', transform: [{ rotate: '45deg' }], zIndex: 2 },
+  inner:     { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  labelWrap: { transform: [{ rotate: '-45deg' }], alignItems: 'center', justifyContent: 'center' },
+  label:     {
     fontFamily: 'SpaceMono_400Regular', fontWeight: '700',
     textAlign: 'center', lineHeight: 12, letterSpacing: -0.5,
   },

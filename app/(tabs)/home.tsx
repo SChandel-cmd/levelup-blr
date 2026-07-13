@@ -92,7 +92,7 @@ export default function Home() {
               : 'START TRAINING'}
           </Text>
         </View>
-        <Text style={styles.todayArrow}>▶</Text>
+        <Text style={styles.todayArrow}>{'▶︎'}</Text>
       </Pressable>
 
       {/* Navigation grid */}
