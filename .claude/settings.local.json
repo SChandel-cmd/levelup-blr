@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:claude.ai)",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "Bash(npx tsc *)",
+      "Bash(python3 -c ' *)",
+      "Bash(npx expo *)",
+      "Bash(npm install *)"
+    ]
+  }
+}
