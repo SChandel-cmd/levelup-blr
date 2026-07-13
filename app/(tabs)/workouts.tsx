@@ -266,46 +266,55 @@ function RoutineModal({
           style={modal.nameInput}
         />
 
-        {/* Selected exercises with sets/reps config */}
+        {/* Selected exercises with sets/reps config.
+            Bounded + independently scrollable so a long list never squeezes
+            the exercise picker below it off-screen. */}
         {selected.length > 0 && (
           <View style={modal.selectedSection}>
             <Text variant="label" color={colors.textFaint} style={modal.label}>
               CONFIGURED ({selected.length})
             </Text>
-            {selected.map((cfg) => {
-              const ex = exercises.find((e) => e.id === cfg.id);
-              if (!ex) return null;
-              return (
-                <View key={cfg.id} style={modal.configRow}>
-                  <Text style={modal.configName} numberOfLines={1}>{ex.name}</Text>
-                  <View style={modal.configInputs}>
-                    <View style={modal.configField}>
-                      <Text style={modal.configFieldLabel}>SETS</Text>
-                      <TextInput
-                        value={String(cfg.sets)}
-                        onChangeText={(v) => updateConfig(cfg.id, 'sets', parseInt(v) || 1)}
-                        keyboardType="number-pad"
-                        style={modal.configInput}
-                        selectTextOnFocus
-                      />
+            <ScrollView
+              style={modal.selectedList}
+              contentContainerStyle={modal.selectedListContent}
+              nestedScrollEnabled
+              keyboardShouldPersistTaps="handled"
+            >
+              {selected.map((cfg) => {
+                const ex = exercises.find((e) => e.id === cfg.id);
+                if (!ex) return null;
+                return (
+                  <View key={cfg.id} style={modal.configRow}>
+                    <Text style={modal.configName} numberOfLines={1}>{ex.name}</Text>
+                    <View style={modal.configInputs}>
+                      <View style={modal.configField}>
+                        <Text style={modal.configFieldLabel}>SETS</Text>
+                        <TextInput
+                          value={String(cfg.sets)}
+                          onChangeText={(v) => updateConfig(cfg.id, 'sets', parseInt(v) || 1)}
+                          keyboardType="number-pad"
+                          style={modal.configInput}
+                          selectTextOnFocus
+                        />
+                      </View>
+                      <View style={modal.configField}>
+                        <Text style={modal.configFieldLabel}>REPS</Text>
+                        <TextInput
+                          value={String(cfg.reps)}
+                          onChangeText={(v) => updateConfig(cfg.id, 'reps', parseInt(v) || 1)}
+                          keyboardType="number-pad"
+                          style={modal.configInput}
+                          selectTextOnFocus
+                        />
+                      </View>
+                      <Pressable onPress={() => toggle(ex)} hitSlop={8} style={modal.removeBtn}>
+                        <Text style={modal.removeBtnLabel}>✕</Text>
+                      </Pressable>
                     </View>
-                    <View style={modal.configField}>
-                      <Text style={modal.configFieldLabel}>REPS</Text>
-                      <TextInput
-                        value={String(cfg.reps)}
-                        onChangeText={(v) => updateConfig(cfg.id, 'reps', parseInt(v) || 1)}
-                        keyboardType="number-pad"
-                        style={modal.configInput}
-                        selectTextOnFocus
-                      />
-                    </View>
-                    <Pressable onPress={() => toggle(ex)} hitSlop={8} style={modal.removeBtn}>
-                      <Text style={modal.removeBtnLabel}>✕</Text>
-                    </Pressable>
                   </View>
-                </View>
-              );
-            })}
+                );
+              })}
+            </ScrollView>
           </View>
         )}
 
@@ -409,10 +418,12 @@ const modal = StyleSheet.create({
     borderWidth: border.hair, borderColor: colors.borderStrong, backgroundColor: colors.surface,
     paddingHorizontal: space.lg, paddingVertical: space.md, marginBottom: space.xl,
   },
-  selectedSection: { marginBottom: space.lg },
+  selectedSection: { marginBottom: space.lg, flexShrink: 1 },
+  selectedList: { maxHeight: 200 },
+  selectedListContent: { gap: space.sm, paddingBottom: 2 },
   configRow: {
     borderWidth: border.hair, borderColor: colors.accent, backgroundColor: colors.surface,
-    padding: space.md, marginBottom: space.sm, gap: space.sm,
+    padding: space.md, gap: space.sm,
   },
   configName: { fontFamily: fonts.heading, fontSize: 14, color: colors.text },
   configInputs: { flexDirection: 'row', alignItems: 'center', gap: space.md },
