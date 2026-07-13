@@ -43,10 +43,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoading(false);
     });
 
-    const { data: sub } = supabase.auth.onAuthStateChange(async (_event, newSession) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
-      if (newSession?.user) await loadProfile(newSession.user.id);
-      else setProfile(null);
+      const userId = newSession?.user?.id;
+      if (userId) {
+        // Supabase invokes this callback while holding its internal auth lock.
+        // Calling another supabase method (loadProfile → supabase.from) inline
+        // would try to re-acquire that lock and deadlock, which leaves
+        // profileLoading stuck true and blocks the AuthGate redirect. Defer the
+        // profile fetch to the next tick so the lock is released first.
+        setProfileLoading(true);
+        setTimeout(() => {
+          if (active) loadProfile(userId);
+        }, 0);
+      } else {
+        setProfile(null);
+        setProfileLoading(false);
+      }
     });
 
     return () => {
